@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Fit&Wit - Your Health & Wellness Companion</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .smooth-transition {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3B82F6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .section-spacing {
+            padding: 80px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <body class="bg-gray-50">
+
+        <!-- Navigation Bar -->
+        <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <span class="text-2xl font-bold gradient-text">Fit&Wit</span>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                        <a href="#features" class="nav-link text-gray-700 hover:text-blue-600
+                            font-medium">Features</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 font-medium">About</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600
+                            font-medium">Contact</a>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="hidden md:block">
+                        <button class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                            Get Started
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-gray-700 hover:text-blue-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4
+                                    6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <div class="px-4 pt-2 pb-4 space-y-2">
+                    <a href="#home" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600
+                        rounded-md">Home</a>
+                    <a href="#features" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600
+                        rounded-md">Features</a>
+                    <a href="#about" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600
+                        rounded-md">About</a>
+                    <a href="#contact" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600
+                        rounded-md">Contact</a>
+                    <button class="w-full btn-primary text-white px-6 py-2 rounded-lg font-semibold mt-2">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="pt-24 pb-20 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div class="fade-in">
+                        <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                            Your Journey to <span class="gradient-text">Fitness</span> & <span
+                                class="gradient-text">Wellness</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                            Transform your life with Fit&Wit - the complete platform for physical fitness and mental
+                            wellness. Track your progress, build healthy habits, and achieve your wellness goals.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                                Start Your Journey
+                            </button>
+                            <button class="bg-white border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg
+                                font-semibold text-lg smooth-transition hover:bg-blue-50">
+                                Learn More
+                            </button>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-6 mt-12">
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600">50K+</div>
+                                <div class="text-sm text-gray-600">Active Users</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600">4.8★</div>
+                                <div class="text-sm text-gray-600">User Rating</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600">100+</div>
+                                <div class="text-sm text-gray-600">Workouts</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Image/Illustration -->
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-3xl p-8 shadow-2xl transform
+                            hover:scale-105 smooth-transition">
+                            <div class="bg-white rounded-2xl p-8">
+                                <div class="space-y-6">
+                                    <!-- Fitness Card -->
+                                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-6 border-l-4
+                                        border-blue-500">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="text-sm text-gray-600 mb-1">Daily Steps</div>
+                                                <div class="text-2xl font-bold text-gray-900">8,547</div>
+                                            </div>
+                                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center
+                                                justify-center text-white text-2xl\">
+                                                🚶
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Wellness Card -->
+                                    <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-6 border-l-4
+                                        border-gray-500">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="text-sm text-gray-600 mb-1">Mental Wellness</div>
+                                                <div class="text-2xl font-bold text-gray-900">Excellent</div>
+                                            </div>
+                                            <div class="w-16 h-16 bg-gray-500 rounded-full flex items-center
+                                                justify-center text-white text-2xl">
+                                                🧠
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Streak Card -->
+                                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-6 border-l-4
+                                        border-blue-600">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="text-sm text-gray-600 mb-1">Current Streak</div>
+                                                <div class="text-2xl font-bold text-gray-900">15 Days</div>
+                                            </div>
+                                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center
+                                                justify-center text-white text-2xl">
+                                                🔥
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section-spacing bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Powerful Features for <span class="gradient-text">Your Wellness</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Everything you need to achieve your fitness and mental wellness goals in one comprehensive
+                        platform
+                    </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Feature 1 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            💪
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Personalized Fitness Plans</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Get custom workout routines tailored to your fitness level, goals, and schedule. From
+                            beginners to advanced athletes.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            🧘
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Mental Wellness Tracking</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Monitor your mental health with mood tracking, meditation sessions, and stress management
+                            tools.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            📊
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Progress Analytics</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Visualize your journey with detailed charts, statistics, and insights to keep you motivated.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            🎯
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Habit Building</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Create and maintain healthy habits with daily reminders, streak tracking, and achievement
+                            badges.
+                        </p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            👥
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Community Support</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Connect with like-minded individuals, share your progress, and get motivated by the
+                            community.
+                        </p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8 hover-lift
+                        smooth-transition">
+                        <div class="feature-icon w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center
+                            text-3xl mb-6">
+                            ⚡
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Real-time Updates</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Get instant notifications, workout reminders, and wellness tips to stay on track throughout
+                            the day.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-spacing bg-gradient-to-br from-gray-50 to-blue-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                    <!-- Left Side - Content -->
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                            About <span class="gradient-text">Fit&Wit</span>
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            Fit&Wit was created to solve a critical problem: people struggle to maintain both physical
+                            fitness and mental wellness due to busy schedules, lack of proper guidance, and fragmented
+                            solutions.
+                        </p>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            We believe that true health comes from the harmony of body and mind. That's why we've built
+                            a comprehensive platform that combines fitness tracking with mental wellness support, making
+                            it accessible for students, professionals, and everyone in between.
+                        </p>
+
+                        <!-- Mission Points -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center
+                                    text-white font-bold mr-4 mt-1">✓</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Holistic Wellness Approach</h4>
+                                    <p class="text-gray-600">Combining physical fitness with mental health for
+                                        complete wellbeing</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center
+                                    text-white font-bold mr-4 mt-1">✓</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Accessible for Everyone</h4>
+                                    <p class="text-gray-600">Designed for students, professionals, and anyone seeking
+                                        better health</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center
+                                    text-white font-bold mr-4 mt-1">✓</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Science-Backed Methods</h4>
+                                    <p class="text-gray-600">All programs based on proven research and expert
+                                        recommendations</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                            Learn More About Us
+                        </button>
+                    </div>
+
+                    <!-- Right Side - Visual -->
+                    <div class="relative">
+                        <div class="bg-white rounded-3xl shadow-2xl p-8">
+                            <div class="space-y-6">
+                                <div class="text-center pb-6 border-b-2 border-gray-100">
+                                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Our Impact</h3>
+                                    <p class="text-gray-600">Making a difference in people's lives</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div class="text-center p-6 bg-blue-50 rounded-xl">
+                                        <div class="text-4xl font-bold text-blue-600 mb-2">50K+</div>
+                                        <div class="text-sm text-gray-700 font-medium">Happy Users</div>
+                                    </div>
+                                    <div class="text-center p-6 bg-gray-100 rounded-xl">
+                                        <div class="text-4xl font-bold text-gray-700 mb-2">1M+</div>
+                                        <div class="text-sm text-gray-700 font-medium">Workouts Completed</div>
+                                    </div>
+                                    <div class="text-center p-6 bg-blue-50 rounded-xl">
+                                        <div class="text-4xl font-bold text-blue-600 mb-2">95%</div>
+                                        <div class="text-sm text-gray-700 font-medium">Success Rate</div>
+                                    </div>
+                                    <div class="text-center p-6 bg-gray-100 rounded-xl">
+                                        <div class="text-4xl font-bold text-gray-700 mb-2">24/7</div>
+                                        <div class="text-sm text-gray-700 font-medium">Support Available</div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-6 border-t-2 border-gray-100">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <span class="text-yellow-500 text-2xl">★★★★★</span>
+                                        <span class="text-gray-700 font-semibold">4.8/5.0 Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-spacing bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Get in <span class="gradient-text">Touch</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as
+                        possible.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+                    <!-- Contact Form -->
+                    <div class="bg-gray-50 rounded-2xl p-8 md:p-12">
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                <input type="text" placeholder="John Doe" class="w-full px-4 py-3 rounded-lg
+                                    border-2 border-gray-200 focus:border-blue-500 focus:outline-none
+                                    smooth-transition" />
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" placeholder="john@example.com" class="w-full px-4 py-3
+                                    rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none
+                                    smooth-transition" />
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
+                                <input type="text" placeholder="How can we help you?" class="w-full px-4 py-3
+                                    rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none
+                                    smooth-transition" />
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                                <textarea rows="5" placeholder="Tell us more about your inquiry..." class="w-full
+                                    px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500
+                                    focus:outline-none smooth-transition resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary text-white px-8 py-4 rounded-lg
+                                font-semibold text-lg\">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="flex flex-col justify-center space-y-8">
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center
+                                flex-shrink-0">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0
+                                    24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3
+                                        8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2
+                                        2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Email Us</h4>
+                                <p class="text-gray-600">support@fitandwit.com</p>
+                                <p class="text-gray-600">info@fitandwit.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center
+                                flex-shrink-0">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0
+                                    24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3
+                                        5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257
+                                        1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1
+                                        0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Call Us</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                                <p class="text-gray-600">Mon-Fri, 9AM - 6PM EST</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center
+                                flex-shrink-0">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0
+                                    24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0
+                                        1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15
+                                        11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Visit Us</h4>
+                                <p class="text-gray-600">123 Wellness Street</p>
+                                <p class="text-gray-600">Health City, HC 12345</p>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="pt-8 border-t-2 border-gray-200">
+                            <h4 class="text-lg font-bold text-gray-900 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center
+                                    text-white hover:bg-blue-700 smooth-transition">
+                                    <span class="font-bold">f</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-blue-400 rounded-lg flex items-center justify-center
+                                    text-white hover:bg-blue-500 smooth-transition">
+                                    <span class="font-bold">t</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center
+                                    text-white hover:bg-blue-800 smooth-transition">
+                                    <span class="font-bold">in</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center
+                                    text-white hover:bg-gray-900 smooth-transition">
+                                    <span class="font-bold">ig</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                    <!-- Brand -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Fit&Wit</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Empowering individuals to achieve holistic wellness through fitness and mental health
+                            support.
+                        </p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-400 hover:text-blue-400 smooth-transition">Home</a>
+                            </li>
+                            <li><a href="#features" class="text-gray-400 hover:text-blue-400
+                                    smooth-transition">Features</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-blue-400
+                                    smooth-transition">About</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-blue-400
+                                    smooth-transition">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-blue-400 smooth-transition">Blog</a>
+                            </li>
+                            <li><a href="#" class="text-gray-400 hover:text-blue-400 smooth-transition">Help
+                                    Center</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-blue-400 smooth-transition">Privacy
+                                    Policy</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-blue-400 smooth-transition">Terms of
+                                    Service</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Stay Updated</h4>
+                        <p class="text-gray-400 mb-4">Subscribe to our newsletter for wellness tips.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 rounded-l-lg
+                                bg-gray-800 border border-gray-700 focus:outline-none focus:border-blue-500\" />
+                            <button class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-700 smooth-transition\">
+                                →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="border-t border-gray-800 pt-8 text-center">
+                    <p class="text-gray-400">
+                        © 2025 Fit&Wit. All rights reserved. Made with ❤️ for your wellness journey.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JavaScript for Mobile Menu
+        <script>
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-lg');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                }
+            });
+        </script> -->
+
+    </body>
+
+
+
+</html>
